@@ -1,0 +1,1 @@
+window.PAYRAKH_API = "";

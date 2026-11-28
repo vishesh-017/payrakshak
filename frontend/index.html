@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAYRAKHSHAK · पर्यक्षक — Fraud Intelligence &amp; Victim Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Authentication Portal -->
+  <div id="auth-gate" class="auth-gate" hidden>
+    <div class="auth-shell">
+      <section class="auth-hero">
+        <div class="auth-brand">
+          <span class="seal seal-lg" aria-hidden="true">प</span>
+          <div>
+            <strong>PAYRAKHSHAK</strong>
+            <em>पर्यक्षक · Payment Shield</em>
+          </div>
+        </div>
+        <h1 class="auth-headline">Bilingual Cyber Fraud Intelligence &amp; Citizen Recovery Grid</h1>
+        <p class="auth-sub">
+          Correlating Hindi, English, and Hinglish payment fraud reports to expose cross-campaign mule networks and guide verified victims through rapid <strong>1930</strong> financial recovery.
+        </p>
+
+        <div class="auth-pillars">
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </span>
+            <div>
+              <strong>Bilingual NLP &amp; Entity Extraction</strong>
+              <p>Automatically extracts UPI handles, mobile numbers, scam links, apps, and INR loss across English and Devanagari narratives.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L15.5 7.5M7.5 8.5L10.8 15.5M16.5 8.5L13.2 15.5"/></svg>
+            </span>
+            <div>
+              <strong>Cross-Campaign Bridge Detection</strong>
+              <p>Connects disparate KYC, loan-fee, investment, and delivery scam waves sharing common mule identifiers.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <strong>Role-Separated Verification &amp; 1930 Desk</strong>
+              <p>Isolates forensic intelligence to nodal analysts while empowering citizens to verify suspicious handles and track recovery steps.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-foot">
+          <span class="live-chip"><i class="pulse-dot"></i> Intelligence Engine Online</span>
+          <span>Helpline <strong>1930</strong> · <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></span>
+        </div>
+      </section>
+
+      <section class="auth-card-wrap">
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Citizen Sign Up</button>
+          </div>
+
+          <p id="auth-error" class="auth-error" role="alert" hidden></p>
+
+          <form id="login-form" class="auth-form">
+            <div class="field">
+              <label for="login-username">Username</label>
+              <input id="login-username" name="username" type="text" autocomplete="username" placeholder="Enter username (e.g. admin or citizen)" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="input-with-btn">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+                <button type="button" class="icon-btn toggle-pw" data-target="login-password" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="primary full-btn" id="login-submit">Sign In to Workspace</button>
+          </form>
+
+          <form id="register-form" class="auth-form" hidden>
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" name="name" type="text" placeholder="e.g. Rohan Deshmukh" required>
+            </div>
+            <div class="field">
+              <label for="reg-username">Choose Username</label>
+              <input id="reg-username" name="username" type="text" placeholder="letters, numbers, ., _, -" required>
+            </div>
+            <div class="field">
+              <label for="reg-password">Password (min 6 characters)</label>
+              <div class="input-with-btn">
+                <input id="reg-password" name="password" type="password" minlength="6" placeholder="Create password" required>
+                <button type="button" class="icon-btn toggle-pw" data-target="reg-password" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="primary full-btn" id="register-submit">Create Citizen Account</button>
+          </form>
+
+          <div class="role-divider"><span>Authorized Role Access</span></div>
+
+          <div class="quick-roles">
+            <button type="button" class="role-card" data-quick-login="admin">
+              <div class="role-card-head">
+                <span class="role-badge role-admin">ADMIN</span>
+                <strong>Fraud Analyst Desk</strong>
+              </div>
+              <p>Full complaint corpus, fraud network graph, verification queue &amp; triage controls.</p>
+              <span class="role-creds"><code>admin</code> / <code>admin@2026</code></span>
+            </button>
+
+            <button type="button" class="role-card" data-quick-login="citizen">
+              <div class="role-card-head">
+                <span class="role-badge role-user">USER</span>
+                <strong>Citizen Protection Portal</strong>
+              </div>
+              <p>Report fraud in Hindi/English, verify suspicious UPI IDs &amp; track 1930 recovery steps.</p>
+              <span class="role-creds"><code>citizen</code> / <code>user@2026</code></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Main Workspace Shell -->
+  <div id="app-shell" class="shell" hidden>
+    <aside class="nav" id="sidebar">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">प</span>
+        <div>
+          <strong>PAYRAKHSHAK</strong>
+          <em>पर्यक्षक</em>
+        </div>
+      </div>
+
+      <div class="user-card" id="user-card">
+        <div class="user-card-top">
+          <span class="avatar" id="user-avatar">AS</span>
+          <div class="user-meta">
+            <strong id="user-name">User</strong>
+            <span id="user-title" class="user-title">Role</span>
+          </div>
+          <span class="role-badge" id="user-role-badge">ROLE</span>
+        </div>
+        <div class="user-actions">
+          <button type="button" class="side-btn" id="switch-role-btn">Switch Role</button>
+          <button type="button" class="side-btn danger-ghost" id="logout-btn">Sign Out</button>
+        </div>
+      </div>
+
+      <nav id="nav-links" aria-label="Sections"></nav>
+
+      <div class="nav-footer">
+        <div class="engine-status">
+          <i class="pulse-dot"></i>
+          <span>Intelligence Engine Active</span>
+        </div>
+        <button type="button" class="quiet" id="reset-workspace" hidden>Restore baseline dataset</button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="top">
+        <div class="top-title">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+          <div>
+            <p class="kicker" id="workspace-kicker">Fraud Intelligence Command</p>
+            <h1 id="page-title">Overview</h1>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <form id="quick-search-form" class="quick-search" role="search">
+            <input id="quick-search-input" type="text" placeholder="Quick check: UPI, phone, or URL…" aria-label="Quick identifier check">
+            <button type="submit" aria-label="Check identifier">Check</button>
+          </form>
+          <div class="clock-pill" title="Active Intelligence Date &amp; Time">
+            <i class="pulse-dot"></i>
+            <time id="clock" datetime="2026-11-30">30 Nov 2026</time>
+            <span id="live-time" class="live-time"></span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="status-toast" id="status" role="status" hidden></div>
+
+        <section id="overview" class="view"></section>
+
+        <section id="complaints" class="view" hidden>
+          <form id="complaint-form" class="panel form-grid">
+            <div class="form-head">
+              <div>
+                <h2 id="complaint-form-title">Ingest Bilingual Fraud Complaint</h2>
+                <p class="muted">Paste or write a complaint in English, Hindi (देवनागरी), or Hinglish. Identifiers, apps, links, and INR amounts are extracted automatically.</p>
+              </div>
+              <span class="char-count" id="char-count">0 / 4000</span>
+            </div>
+
+            <div class="sample-chips" aria-label="Quick incident templates">
+              <span class="chips-label">Quick fill:</span>
+              <button type="button" class="chip-btn" data-sample="kyc_en">KYC OTP Call (EN)</button>
+              <button type="button" class="chip-btn" data-sample="loan_hi">लोन फीस (HI)</button>
+              <button type="button" class="chip-btn" data-sample="invest_mix">Trading Scam (Mixed)</button>
+              <button type="button" class="chip-btn" data-sample="delivery_en">Parcel Trap (EN)</button>
+            </div>
+
+            <textarea id="complaint-text" name="text" rows="4" maxlength="4000" required placeholder="Example: Someone pretending to be bank KYC support on 9811100001 asked me to install SBI KYC Verify and send Rs 15,000 to kycdesk.help@ybl..."></textarea>
+
+            <div id="live-extract-preview" class="live-preview" hidden></div>
+
+            <div class="form-footer">
+              <div class="form-options">
+                <label class="inline-field">Incident Date
+                  <input id="complaint-date" name="date" type="date" value="2026-11-30" required>
+                </label>
+                <label class="checkbox-field">
+                  <input id="auto-report-check" type="checkbox" checked>
+                  <span>Submit immediately to Verification Queue</span>
+                </label>
+              </div>
+              <button class="primary" type="submit" id="complaint-submit-btn">Analyze &amp; Submit Complaint</button>
+            </div>
+          </form>
+
+          <div class="toolbar panel" id="complaints-toolbar">
+            <input id="complaint-search" type="search" placeholder="Filter by Case ID, narrative, UPI ID, phone, or domain…">
+            <div class="toolbar-controls">
+              <select id="filter-risk" aria-label="Filter by risk">
+                <option value="">All Risk Bands</option>
+                <option value="high">High Risk (70+)</option>
+                <option value="medium">Medium Risk (40–69)</option>
+                <option value="low">Low Risk (&lt;40)</option>
+              </select>
+              <select id="filter-lang" aria-label="Filter by language">
+                <option value="">All Languages</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिंदी)</option>
+                <option value="mixed">Bilingual / Mixed</option>
+              </select>
+              <select id="filter-campaign" aria-label="Filter by campaign">
+                <option value="">All Campaigns</option>
+              </select>
+              <select id="sort-complaints" aria-label="Sort complaints">
+                <option value="newest">Newest First</option>
+                <option value="risk">Highest Risk</option>
+                <option value="confidence">Highest Confidence</option>
+                <option value="amount">Highest Loss (₹)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="filter-note"></div>
+          <div id="complaint-rows"></div>
+        </section>
+
+        <section id="campaigns" class="view" hidden>
+          <div id="campaign-controls" class="toolbar panel"></div>
+          <div id="campaign-list" class="cards"></div>
+        </section>
+
+        <section id="network" class="view" hidden>
+          <div class="panel lede-card">
+            <div class="lede-grid">
+              <div>
+                <h2>Cross-Campaign Co-Mention Network</h2>
+                <p class="lede">
+                  Connects citizen complaints whenever they share a common <strong>UPI ID</strong>, <strong>mobile number</strong>, <strong>phishing domain</strong>, or <strong>impersonated app</strong>. Click any node to inspect case forensics or look up an identifier.
+                </p>
+              </div>
+              <div class="graph-key-pills">
+                <span class="key-pill"><i class="dot" style="background:#0e6b56"></i> Complaint Node</span>
+                <span class="key-pill"><i class="diamond"></i> Shared Identifier</span>
+                <span class="key-pill bridge-key"><i class="diamond bridge-dia"></i> Cross-Campaign Bridge</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-toolbar panel">
+            <div id="graph-network-filters" class="chip-row"></div>
+            <div class="graph-tools-right">
+              <input id="graph-search" type="search" placeholder="Highlight node or identifier…">
+              <button type="button" class="ghost sm" id="graph-zoom-in">+</button>
+              <button type="button" class="ghost sm" id="graph-zoom-out">−</button>
+              <button type="button" class="ghost sm" id="graph-zoom-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="panel graph-panel">
+              <div class="graph-stage">
+                <svg id="graph" class="graph" viewBox="0 0 1000 700" role="img" aria-label="Fraud co-mention network graph"></svg>
+                <div id="graph-tooltip" class="graph-tooltip" hidden></div>
+              </div>
+              <ul class="legend">
+                <li><i class="dot" style="background:#0e6b56"></i> KYC Verification</li>
+                <li><i class="dot" style="background:#1e4d7b"></i> Loan Fee</li>
+                <li><i class="dot" style="background:#8a5a00"></i> Investment</li>
+                <li><i class="dot" style="background:#8f3d1b"></i> Delivery</li>
+                <li><i class="dot" style="background:#78716c"></i> Unlinked</li>
+                <li><i class="diamond"></i> Shared Identifier</li>
+                <li><i class="diamond bridge-dia"></i> Cross-Campaign Bridge</li>
+              </ul>
+            </div>
+            <div id="network-list" class="stack-tight"></div>
+          </div>
+        </section>
+
+        <section id="lookup" class="view" hidden>
+          <form id="lookup-form" class="panel form-grid">
+            <div>
+              <h2 id="lookup-heading">Identifier Threat Lookup</h2>
+              <p class="muted">Verify any UPI handle, mobile phone number, phishing website, or scam app name against active complaints and the Public Threat Intelligence Registry.</p>
+            </div>
+            <div class="row">
+              <input id="lookup-input" name="identifier" placeholder="Enter UPI ID (refund.desk@ybl), phone (9800000099), URL, or app…" required>
+              <button class="primary" type="submit">Run Intelligence Check</button>
+            </div>
+            <div class="sample-chips">
+              <span class="chips-label">Try checking:</span>
+              <button type="button" class="chip-btn" data-try-lookup="9800000099">9800000099 (Bridge Phone)</button>
+              <button type="button" class="chip-btn" data-try-lookup="refund.desk@ybl">refund.desk@ybl (Bridge UPI)</button>
+              <button type="button" class="chip-btn" data-try-lookup="kycdesk.help@ybl">kycdesk.help@ybl (Registry Hit)</button>
+              <button type="button" class="chip-btn" data-try-lookup="loanfee.proc@okaxis">loanfee.proc@okaxis</button>
+              <button type="button" class="chip-btn" data-try-lookup="stock-profit-pro.example">stock-profit-pro.example</button>
+              <button type="button" class="chip-btn" data-try-lookup="clean.merchant@okicici">clean.merchant@okicici</button>
+            </div>
+          </form>
+          <div id="lookup-result"></div>
+        </section>
+
+        <section id="reports" class="view" hidden>
+          <div id="report-filters" class="toolbar panel"></div>
+          <div id="report-list" class="stack"></div>
+        </section>
+
+        <section id="victim" class="view" hidden>
+          <div class="emergency-banner">
+            <div class="emergency-badge">1930</div>
+            <div class="emergency-copy">
+              <strong>Golden Hour Cyber Fraud Response · National Helpline 1930</strong>
+              <p>
+                For verified financial fraud cases, guide the complainant to halt transfers immediately, call toll-free <strong>1930</strong>, file an official acknowledgment at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">https://cybercrime.gov.in</a>, preserve UTR/SMS evidence, and record the bank dispute reference below.
+              </p>
+            </div>
+          </div>
+          <div id="victim-list" class="stack"></div>
+        </section>
+      </main>
+    </div>
+
+    <aside id="drawer" hidden aria-label="Case Detail Inspector">
+      <div class="drawer-head">
+        <div>
+          <span class="kicker">Case Forensics</span>
+          <strong id="drawer-title">Detail</strong>
+        </div>
+        <button type="button" class="ghost sm" id="drawer-close">Close ✕</button>
+      </div>
+      <div id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
