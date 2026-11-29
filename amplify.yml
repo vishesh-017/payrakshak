@@ -1,0 +1,16 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Static dashboard, no install step"
+    build:
+      commands:
+        - mkdir -p dist
+        - cp frontend/index.html frontend/styles.css frontend/app.js frontend/config.js dist/
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"
+  cache:
+    paths: []

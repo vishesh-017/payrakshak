@@ -1,0 +1,139 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  PAYRAKHSHAK on the AWS Free Tier. Amplify hosts the dashboard.
+  API Gateway and Lambda serve the API. DynamoDB stores complaints
+  and reports. S3 stores evidence notes and the pipeline snapshot.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+
+Resources:
+  ComplaintsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  ReportsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  ArtifactBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/payrakhshak-api
+      RetentionInDays: 7
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+          - authorization
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: ApiLogGroup
+    Properties:
+      FunctionName: payrakhshak-api
+      CodeUri: ../src
+      Handler: server.lambda_handler
+      Description: Complaint ingestion, campaign clustering, fraud graph, and victim workflow.
+      Environment:
+        Variables:
+          COMPLAINTS_TABLE: !Ref ComplaintsTable
+          REPORTS_TABLE: !Ref ReportsTable
+          SNAPSHOT_BUCKET: !Ref ArtifactBucket
+          EVIDENCE_BUCKET: !Ref ArtifactBucket
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ComplaintsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReportsTable
+        - S3CrudPolicy:
+            BucketName: !Ref ArtifactBucket
+      Events:
+        Proxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: ANY
+            Path: /api/{proxy+}
+
+  DashboardApp:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: payrakhshak
+      Description: Citizen complaint dashboard for PAYRAKHSHAK
+      Platform: WEB
+      EnvironmentVariables:
+        - Name: PAYRAKH_API
+          Value: !GetAtt HttpApi.ApiEndpoint
+
+  DashboardBranch:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt DashboardApp.AppId
+      BranchName: main
+      EnableAutoBuild: false
+      Stage: PRODUCTION
+      Framework: Web
+
+Outputs:
+  ApiUrl:
+    Description: Origin written into frontend/config.js as window.PAYRAKH_API
+    Value: !GetAtt HttpApi.ApiEndpoint
+  DashboardUrl:
+    Description: Live prototype URL after scripts/deploy.ps1 uploads the dashboard
+    Value: !Sub "https://main.${DashboardApp}.amplifyapp.com"
+  AmplifyAppId:
+    Value: !GetAtt DashboardApp.AppId
+  ArtifactBucketName:
+    Value: !Ref ArtifactBucket
