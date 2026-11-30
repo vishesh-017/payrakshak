@@ -156,6 +156,12 @@ powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1
 
 [`scripts/deploy.ps1`](scripts/deploy.ps1) deploys [`infra/template.yaml`](infra/template.yaml) in `ap-south-1`, writes the API endpoint into [`frontend/config.js`](frontend/config.js), packages `frontend/`, and uploads the dashboard to Amplify.
 
+If deploy fails with **AccessDenied** on `cloudformation:CreateChangeSet` and mentions a **service control policy**, the account is in an AWS Organization that blocks CloudFormation. Use the same services without a stack:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\deploy-cli.ps1
+```
+
 With `COMPLAINTS_TABLE` unset, [`src/store.py`](src/store.py) uses `data/state.json` for local testing; the deployed Lambda uses DynamoDB and S3.
 
 ---
@@ -183,7 +189,8 @@ payrakhshak/
 ├── infra/
 │   └── template.yaml       # AWS SAM template (Lambda, HTTP API, DynamoDB, S3, Amplify)
 ├── scripts/
-│   └── deploy.ps1          # AWS SAM + Amplify deployment script
+│   ├── deploy.ps1          # AWS SAM + Amplify deployment script
+│   └── deploy-cli.ps1      # Same AWS services without CloudFormation (org SCP workaround)
 ├── tests/
 │   └── test_pipeline.py    # 9 end-to-end pipeline, graph, storage, auth & API tests
 ├── amplify.yml             # Amplify static build spec

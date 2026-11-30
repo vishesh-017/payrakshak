@@ -5,3 +5,5 @@ __pycache__/
 data/
 .aws-sam/
 dist.zip
+lambda.zip
+infra/deployed.state.json

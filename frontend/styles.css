@@ -617,7 +617,8 @@ button.danger-btn:hover { background: #fee2e2; }
   box-shadow: var(--shadow);
   overflow-x: auto;
 }
-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.analytics-grid table { min-width: 0; }
 th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 th {
   background: var(--surface-soft);
@@ -860,7 +861,7 @@ tbody tr[data-complaint]:hover, tbody tr[data-lookup]:hover { background: #f1f7f
   flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
 }
-.emergency-copy strong { display: block; font-size: 1.02rem; margin-bottom: 4px; color: #ffffff; }
+.emergency-copy > strong { display: block; font-size: 1.02rem; margin-bottom: 4px; color: #ffffff; }
 .emergency-copy p { font-size: 0.89rem; color: #cbd5e1; line-height: 1.55; }
 .emergency-copy a { color: #5eead4; text-decoration: underline; }
 

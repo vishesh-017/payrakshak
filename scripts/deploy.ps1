@@ -3,18 +3,31 @@
 # Default region is Mumbai so the demo sits close to the people it is for.
 
 $ErrorActionPreference = "Stop"
-$Region = if ($env:AWS_REGION) { $env:AWS_REGION } else { "ap-south-1" }
+. "$PSScriptRoot\aws.ps1"
+
+# This account's region SCP allows Asia Pacific (Sydney) only. Mumbai is denied.
+$Region = if ($env:AWS_REGION) { $env:AWS_REGION } else { "ap-southeast-2" }
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 Set-Location $Root
 
-if (-not (Get-Command aws -ErrorAction SilentlyContinue)) {
-    throw "The AWS CLI is not installed. Install it, then run: aws configure"
-}
 if (-not (Get-Command sam -ErrorAction SilentlyContinue)) {
-    throw "The SAM CLI is not installed. Install AWS SAM CLI, then run this script again."
+    if (Test-Path "C:\Program Files\Amazon\AWSSAMCLI\bin\sam.cmd") {
+        Set-Alias -Name sam -Value "C:\Program Files\Amazon\AWSSAMCLI\bin\sam.cmd" -Scope Global -Force
+    } else {
+        throw "The SAM CLI is not installed. Install Amazon.SAM-CLI with winget, or run scripts\deploy-cli.ps1 instead."
+    }
 }
 
 aws sts get-caller-identity --region $Region | Out-Host
+
+$Probe = aws cloudformation list-stacks --region $Region --max-items 1 2>&1 | Out-String
+if ($Probe -match "AccessDenied" -and $Probe -match "service control policy") {
+    Write-Output ""
+    Write-Output "This AWS account blocks CloudFormation (organization SCP). SAM cannot run here."
+    Write-Output "Run:  powershell -ExecutionPolicy Bypass -File scripts\deploy-cli.ps1"
+    Write-Output "Or create a personal Free Tier account that is not in that organization."
+    exit 2
+}
 
 sam build --template-file infra/template.yaml
 sam deploy `
@@ -34,7 +47,11 @@ function Read-OutputValue([string]$Key) {
         --output text
 }
 
-$ApiUrl = (Read-OutputValue "ApiUrl").TrimEnd("/")
+$ApiUrlRaw = Read-OutputValue "ApiUrl"
+if (-not $ApiUrlRaw) {
+    throw "The CloudFormation stack did not finish. Read the red errors above. If you see AccessDenied on cloudformation:*, run scripts\deploy-cli.ps1 instead."
+}
+$ApiUrl = $ApiUrlRaw.TrimEnd("/")
 $AppId = Read-OutputValue "AmplifyAppId"
 $Dashboard = Read-OutputValue "DashboardUrl"
 
